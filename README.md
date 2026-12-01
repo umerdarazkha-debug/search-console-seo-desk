@@ -2,7 +2,7 @@
 
 A one-file app that reads your Google Search Console Performance exports and shows which folders and pages lost clicks, why each one dropped (lost rank, lost clicks at the same rank, or less demand), and which pages probably need a better title. When you install it with **Install as app** in Claude Desktop, it can ask Claude to explain a drop or write new title tags, using your own Claude plan.
 
-The repo has the app, made-up sample data and the 12 prompts that build it step by step in a Claude chat.
+The repo has the app, made-up sample data and the 12 prompts that build it step by step in a Claude chat. The full walkthrough is in [this X article](https://x.com/umerdarazkha/status/2127657789489315889).
 
 ![SEO Desk Drops tab with the /blog/ folder open](images/03-drops-blog-open.png)
 
