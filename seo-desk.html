@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Desk</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:JBM;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+:root{--bg:#F6F5F1;--card:#fff;--ink:#17171C;--mut:#6B6B76;--line:#E6E4DE;--red:#D6385E;--redbg:#FCE8EE;--amb:#B8620E;--ambbg:#FCF0E2;--blu:#4053C9;--blubg:#E9ECFB;--grn:#13865A;--grnbg:#E3F5EC;--acc:#D97757}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px JBM,monospace}
+.demo{margin-left:auto;font:700 11px JBM,monospace;letter-spacing:.1em;color:var(--mut);border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+main{padding:20px 24px;max-width:1240px}
+.drop{border:2px dashed #CFCBC2;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;background:#FBFAF7}
+.drop b{font-weight:700}.drop span{color:var(--mut)}
+.drop label{margin-left:auto;background:var(--ink);color:#fff;padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+.drop input{display:none}
+.tabs{display:flex;gap:6px;margin:18px 0 14px}
+.tab{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--mut);cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:12px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.banner.ok{background:var(--grnbg);color:var(--grn)}.banner.warn{background:var(--ambbg);color:var(--amb)}.banner.bad{background:var(--redbg);color:var(--red)}
+.banner small{display:block;font-weight:400;color:inherit;opacity:.85;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.head{padding:14px 18px;font-size:15px;border-bottom:1px solid var(--line)}
+.head b{font-weight:800}
+table{width:100%;border-collapse:collapse}
+th{font:700 11px JBM,monospace;letter-spacing:.08em;color:var(--mut);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBFAF7}
+td{padding:10px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr.f td{font-weight:700;background:#FDFCFA;cursor:pointer}
+tr.p td:first-child{padding-left:34px;color:var(--mut);font-weight:400}
+tr.sel td{background:#FFF6EF}
+.n{font-family:JBM,monospace;font-weight:700;font-size:13px}
+.neg{color:var(--red)}.pos{color:var(--grn)}
+.tag{font:700 11px JBM,monospace;letter-spacing:.04em;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.t-rank{background:var(--redbg);color:var(--red)}.t-ctr{background:var(--ambbg);color:var(--amb)}.t-dem{background:var(--blubg);color:var(--blu)}.t-fine{background:var(--grnbg);color:var(--grn)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:13px}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn svg{width:15px;height:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:16px 18px}
+.box h3{font-size:14px;font-weight:800;margin-bottom:10px}
+pre{font:700 12px/1.6 JBM,monospace;background:#F3F1EC;border-radius:10px;padding:12px 14px;white-space:pre-wrap;color:#34343C}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;font-size:13px}.kv span:nth-child(odd){color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.status{margin-top:14px;font-size:12px;color:var(--mut);display:flex;gap:18px}
+.hidden{display:none}
+input.txt{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+</style></head><body>
+<header><div class="logo">SD</div><h1>SEO Desk</h1><span class="demo hidden" id="demo">SAMPLE DATA · EXAMPLE.COM</span></header>
+<main>
+ <div class="drop" id="drop"><b>Drop your Pages and Queries CSV here.</b><span>Google Search Console, Performance, Compare mode, Export, CSV</span><label>Choose files<input type="file" id="files" accept=".csv" multiple></label></div>
+ <div class="tabs"><span class="tab on" data-t="drops">Drops</span><span class="tab" data-t="explain">Explain</span><span class="tab" data-t="titles">Titles</span><span class="tab" data-t="settings">Settings</span></div>
+ <div id="checks"></div>
+ <section id="drops"></section>
+ <section id="explain" class="hidden"></section>
+ <section id="titles" class="hidden"></section>
+ <section id="settings" class="hidden"></section>
+ <div class="status" id="status">No files loaded.</div>
+</main>
+<script>
+const S={pages:null,queries:null,map:null,sel:null,open:{}};
+const spark='<svg viewBox="0 0 24 24"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.6071 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>';
+function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.length>1)}
+const num=v=>{if(v==null)return NaN;v=String(v).replace(/[,%\s]/g,'');return v==''?NaN:+v};
+function mapCols(h){const m={};const periods=[];h.forEach((x,i)=>{const mm=x.match(/^(.*) (Clicks|Impressions|CTR|Position)$/);if(mm){if(!periods.includes(mm[1]))periods.push(mm[1]);m[mm[1]+'|'+mm[2]]=i}});if(periods.length!=2)return null;return{after:periods[0],before:periods[1],idx:m}}
+function rowsOf(csv){const h=csv[0],mp=mapCols(h);if(!mp)return{err:'Could not find two periods of Clicks, Impressions, CTR and Position columns.'};const g=(r,p,k)=>num(r[mp.idx[mp[p]+'|'+k]]);return{mp,head:h,rows:csv.slice(1).map(r=>({key:r[0],cA:g(r,'after','Clicks'),cB:g(r,'before','Clicks'),iA:g(r,'after','Impressions'),iB:g(r,'before','Impressions'),pA:g(r,'after','Position'),pB:g(r,'before','Position')}))}}
+function label(p){const dp=p.pA-p.pB,ctrA=p.cA/p.iA,ctrB=p.cB/p.iB;if(dp>=2)return['Lost rank','t-rank','Average position worse by 2 or more'];if(Math.abs(dp)<=1&&ctrA<=ctrB*.75)return['Lost clicks, same rank','t-ctr','Position within 1, CTR down by a quarter or more'];if(Math.abs(dp)<=1&&p.iA<=p.iB*.75)return['Less demand','t-dem','Impressions down by a quarter or more, position within 1'];return['Fine','t-fine','Everything else']}
+const fmt=n=>(n>0?'+':'')+n.toLocaleString('en-US');
+const folder=u=>{try{const p=new URL(u).pathname.split('/').filter(Boolean);return'/'+(p[0]||'')+(p[0]?'/':'')}catch(e){return'/'}};
+function checks(){const P=S.pages;let out=[],bad=false;
+ const dup=new Set(),seen=new Set();P.rows.forEach(r=>{if(seen.has(r.key))dup.add(r.key);seen.add(r.key)});
+ const sumA=P.rows.reduce((a,r)=>a+r.cA,0),sumB=P.rows.reduce((a,r)=>a+r.cB,0);
+ out.push(`<div class="banner ok">✓ Files read. Two periods found: ${P.mp.after} vs ${P.mp.before}.<small>Pages: ${P.rows.length} rows · Queries: ${S.queries?S.queries.rows.length+' rows':'not loaded'} · Page table clicks: ${sumA.toLocaleString()} vs ${sumB.toLocaleString()}. Compare these with the totals above the chart in Search Console. They only match when the export is under 1,000 rows.</small></div>`);
+ if(dup.size){bad=true;out.push(`<div class="banner bad">✕ ${dup.size} page(s) appear twice. Fix the file before reading anything.</div>`)}
+ [['Pages',P],['Queries',S.queries]].forEach(([n,f])=>{if(f&&f.rows.length>=1000)out.push(`<div class="banner warn">! ${n} file has 1,000 rows: Search Console export limit reached. Smaller pages may be missing and sums will be lower than report totals.</div>`)});
+ const small=P.rows.filter(r=>r.iA<50&&r.iB<50).length;if(small)out.push(`<div class="banner warn">! ${small} rows under 50 impressions in both periods are hidden as "too small to judge".</div>`);
+ document.getElementById('checks').innerHTML=out.join('');return!bad}
+function renderDrops(){const P=S.pages,el=document.getElementById('drops');const rows=P.rows.filter(r=>!(r.iA<50&&r.iB<50));const g={};rows.forEach(r=>{(g[folder(r.key)]=g[folder(r.key)]||[]).push(r)});
+ const F=Object.entries(g).map(([f,rs])=>({f,rs,cA:rs.reduce((a,r)=>a+r.cA,0),cB:rs.reduce((a,r)=>a+r.cB,0),iA:rs.reduce((a,r)=>a+r.iA,0),iB:rs.reduce((a,r)=>a+r.iB,0),pA:rs.reduce((a,r)=>a+r.pA*r.iA,0)/rs.reduce((a,r)=>a+r.iA,0),pB:rs.reduce((a,r)=>a+r.pB*r.iB,0)/rs.reduce((a,r)=>a+r.iB,0)})).sort((a,b)=>(a.cA-a.cB)-(b.cA-b.cB));
+ const tA=F.reduce((a,x)=>a+x.cA,0),tB=F.reduce((a,x)=>a+x.cB,0),worst=F[0];
+ let h=`<div class="card"><div class="head">This week vs last: <b class="${tA<tB?'neg':'pos'}">${fmt(tA-tB)} clicks (${((tA-tB)/tB*100).toFixed(0)}%)</b>. Biggest folder loss: <b>${worst.f}</b> (${fmt(worst.cA-worst.cB)} clicks)</div><table><tr><th>FOLDER / PAGE</th><th>CLICKS</th><th>CHANGE</th><th>IMPR.</th><th>CTR</th><th>POSITION</th><th>LABEL</th></tr>`;
+ F.forEach(x=>{const L=label(x);h+=`<tr class="f" data-f="${x.f}"><td>${S.open[x.f]?'▾':'▸'} ${x.f} <span style="color:var(--mut);font-weight:400">(${x.rs.length})</span></td><td class="n">${x.cB.toLocaleString()} → ${x.cA.toLocaleString()}</td><td class="n ${x.cA<x.cB?'neg':'pos'}">${fmt(x.cA-x.cB)} (${((x.cA-x.cB)/x.cB*100).toFixed(0)}%)</td><td class="n">${x.iB.toLocaleString()} → ${x.iA.toLocaleString()}</td><td class="n">${(x.cB/x.iB*100).toFixed(1)}% → ${(x.cA/x.iA*100).toFixed(1)}%</td><td class="n">${x.pB.toFixed(1)} → ${x.pA.toFixed(1)}</td><td><span class="tag ${L[1]}" title="${L[2]}">${L[0].toUpperCase()}</span></td></tr>`;
+  if(S.open[x.f])x.rs.sort((a,b)=>(a.cA-a.cB)-(b.cA-b.cB)).forEach(r=>{const L=label(r);h+=`<tr class="p ${S.sel==r.key?'sel':''}" data-k="${r.key}"><td>${new URL(r.key).pathname}</td><td class="n">${r.cB} → ${r.cA}</td><td class="n ${r.cA<r.cB?'neg':'pos'}">${fmt(r.cA-r.cB)}</td><td class="n">${r.iB.toLocaleString()} → ${r.iA.toLocaleString()}</td><td class="n">${(r.cB/r.iB*100).toFixed(1)}% → ${(r.cA/r.iA*100).toFixed(1)}%</td><td class="n">${r.pB} → ${r.pA}</td><td><span class="tag ${L[1]}" title="${L[2]}">${L[0].toUpperCase()}</span> <button class="btn" data-x="${r.key}" style="padding:4px 9px;margin-left:6px">${spark} Explain</button></td></tr>`})});
+ el.innerHTML=h+'</table></div>';
+ el.querySelectorAll('tr.f').forEach(t=>t.onclick=()=>{S.open[t.dataset.f]=!S.open[t.dataset.f];renderDrops()});
+ el.querySelectorAll('button[data-x]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.sel=b.dataset.x;renderExplain();show('explain')})}
+function promptFor(r){const L=label(r);return `Page: ${r.key}
+Label: ${L[0]} (${L[2]})
+Clicks: ${r.cB} → ${r.cA}   Impressions: ${r.iB} → ${r.iA}
+Average position: ${r.pB} → ${r.pA}   CTR: ${(r.cB/r.iB*100).toFixed(1)}% → ${(r.cA/r.iA*100).toFixed(1)}%
+${S.pageQ?'Top queries for this page: attached file '+S.pageQ.name:'Top queries for this page: none loaded (optional)'}
+
+Answer in this shape:
+1. What most likely changed, in two sentences.
+2. What would prove or disprove that, checkable in five minutes.
+3. One fix to try first. Only one.
+4. "Don't touch" if the label is Less demand or Fine.`}
+function renderExplain(){const el=document.getElementById('explain');const r=S.pages&&S.pages.rows.find(x=>x.key==S.sel);
+ if(!r){el.innerHTML='<div class="card box">Pick a page in the Drops tab and press Explain.</div>';return}
+ const has=!!(window.claude&&window.claude.complete);
+ el.innerHTML=`<div class="grid2"><div class="card box"><h3>What Claude will be asked</h3><pre>${promptFor(r)}</pre><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn dark" id="ask">${spark} Ask Claude</button><label class="btn">Add this page's queries CSV<input type="file" id="pq" accept=".csv" style="display:none"></label></div><p class="note">In Search Console, click the page row, open the Queries tab, export. The site wide Queries file does not say which page each query belongs to.</p></div>
+ <div class="card box"><h3>Claude's answer</h3><div id="ans" style="color:var(--mut);line-height:1.55">${has?'Press Ask Claude. Each press is one request on your plan.':'Claude is only available when this runs as an artifact or installed app inside Claude Desktop. This preview is running in a plain browser.'}</div><p class="note">Based on Search Console numbers only. Claude has not read the page.</p></div></div>`;
+ document.getElementById('pq').onchange=e=>{S.pageQ=e.target.files[0];renderExplain()};
+ document.getElementById('ask').onclick=async()=>{const a=document.getElementById('ans');if(!has){a.textContent='Not available outside Claude.';return}a.textContent='Asking Claude…';try{a.textContent=await window.claude.complete(promptFor(r))}catch(e){a.textContent='Error: '+e.message}}}
+const store={get(){try{return JSON.parse(localStorage.getItem('seodesk')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('seodesk',JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function titlePrompt(title,query){return `Write 3 new title tags for a web page, each under 60 characters.
+Current title: ${title}
+${query?'Main search query: '+query:'Main search query: not given'}
+
+1. One that answers the query in the first 4 words.
+2. One with a number or the year ${new Date().getFullYear()}.
+3. One that names who the page is for.
+
+Reply with the 3 titles only, one per line, no numbering.`}
+async function suggest(title,query,out){const has=!!(window.claude&&window.claude.complete);
+ if(!has){out.innerHTML='<p class="note">Claude is only available when this runs as an artifact or installed app inside Claude Desktop.</p>';return}
+ out.innerHTML='<p class="note">Asking Claude…</p>';
+ try{const t=await window.claude.complete(titlePrompt(title,query));const list=t.split('\n').map(x=>x.replace(/^\s*(\d+[.)]|[-*])\s*/,'').replace(/^"|"$/g,'').trim()).filter(Boolean).slice(0,3);
+  out.innerHTML=list.map((x,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span style="flex:1">${esc(x)}</span><span class="n ${x.length>60?'neg':''}">${x.length}</span><button class="btn" data-c="${i}">Copy</button></div>`).join('');
+  out.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const x=list[+b.dataset.c];try{navigator.clipboard.writeText(x).catch(()=>{})}catch(e){}const log=store.get().log||[];log.unshift({d:new Date().toISOString().slice(0,10),page:title,title:x});store.set({log:log.slice(0,200)});b.textContent='Copied';renderLog()})}
+ catch(e){out.innerHTML='<p class="note">Error: '+esc(e.message)+'</p>'}}
+function renderLog(){const el=document.getElementById('log');if(!el)return;const log=store.get().log||[];
+ el.innerHTML=log.length?log.slice(0,20).map(x=>`<div class="note" style="margin-top:6px"><b>${esc(x.d)}</b> · ${esc(x.page)} → ${esc(x.title)}</div>`).join(''):'<p class="note">Nothing copied yet. Check CTR for logged pages two weeks after each change.</p>'}
+function renderTitles(){const el=document.getElementById('titles');const rs=S.pages?S.pages.rows.filter(r=>label(r)[0]=='Lost clicks, same rank'):[];
+ el.innerHTML=`<div class="grid2"><div class="card"><div class="head"><b>Lost clicks, same rank</b> · ${rs.length} pages that likely need a better title</div><table><tr><th>PAGE</th><th>CTR</th><th></th></tr>${rs.map((r,i)=>`<tr><td>${esc(new URL(r.key).pathname)}<div id="sg${i}"></div></td><td class="n neg">${(r.cB/r.iB*100).toFixed(1)}% → ${(r.cA/r.iA*100).toFixed(1)}%</td><td><button class="btn" data-s="${i}">${spark} Suggest titles</button></td></tr>`).join('')}</table></div>
+ <div class="card box"><h3>Quick box</h3><input class="txt" id="qb" placeholder="Paste a title tag, then | and the main query (optional)"><div id="qbo"></div><p class="note">Press Enter. Returns 3 titles under 60 characters: answer first, number or year, who it is for. Once installed, ask Claude to open this box with a global keyboard shortcut (PROMPTS.md, step 7).</p><h3 style="margin-top:16px">Copied titles log</h3><div id="log"></div></div></div>`;
+ el.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{const r=rs[+b.dataset.s];suggest(new URL(r.key).pathname,'',document.getElementById('sg'+b.dataset.s))});
+ document.getElementById('qb').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){const [t,q]=e.target.value.split('|');suggest(t.trim(),(q||'').trim(),document.getElementById('qbo'))}};
+ renderLog()}
+function renderSettings(){const el=document.getElementById('settings');if(!S.pages){el.innerHTML='';return}const P=S.pages;
+ el.innerHTML=`<div class="grid2"><div class="card box"><h3>Column mapping (Pages file)</h3><div class="kv"><span>Page URL</span><span>${esc(P.head[0])}</span><span>Later period</span><span>${esc(P.mp.after)}</span><span>Earlier period</span><span>${esc(P.mp.before)}</span><span>Metrics found</span><span>Clicks, Impressions, CTR, Position</span></div><p class="note">Columns are matched by name: "&lt;period&gt; Clicks", "&lt;period&gt; Impressions", "&lt;period&gt; CTR", "&lt;period&gt; Position". If you export in another language, ask Claude to add your header names.</p></div>
+ <div class="card box"><h3>Storage and permissions</h3><div class="kv"><span>Storage</span><span>Only on this device (last files + copied titles log)</span><span>Full access</span><span>Not needed, never requested</span><span>Notifications</span><span>Add after install (PROMPTS.md, step 10)</span><span>Menu bar</span><span>Add after install (PROMPTS.md, step 9)</span></div><div style="margin-top:14px"><button class="btn" id="clr">Clear data</button></div></div></div>`;
+ document.getElementById('clr').onclick=()=>{try{localStorage.removeItem('seodesk')}catch(e){}location.reload()}}
+function show(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==t));['drops','explain','titles','settings'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!=t))}
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>show(x.dataset.t));
+function loadTexts(list,save){list.forEach(([name,txt])=>{const csv=parseCSV(txt),r=rowsOf(csv);if(r.err){document.getElementById('checks').innerHTML=`<div class="banner bad">✕ ${name}: ${r.err}</div>`;return}r.name=name;r.txt=txt;if(/quer/i.test(r.head[0]))S.queries=r;else S.pages=r});
+ document.getElementById('demo').classList.toggle('hidden',!(S.pages&&/sample/i.test(S.pages.name)));
+ if(save!==false&&S.pages){const k=[[S.pages.name,S.pages.txt]];if(S.queries)k.push([S.queries.name,S.queries.txt]);if(k.reduce((a,x)=>a+x[1].length,0)<2e6)store.set({files:k})}
+ if(!S.pages)return;document.getElementById('status').innerHTML=`<span>Loaded: ${S.pages.name}${S.queries?', '+S.queries.name:''}</span><span>Later: ${S.pages.mp.after}</span><span>Earlier: ${S.pages.mp.before}</span>`;
+ if(checks()){renderDrops();renderExplain();renderTitles();renderSettings()}}
+document.getElementById('files').onchange=async e=>{const l=[];for(const f of e.target.files)l.push([f.name,await f.text()]);loadTexts(l)};
+const dz=document.getElementById('drop');dz.ondragover=e=>e.preventDefault();dz.ondrop=async e=>{e.preventDefault();const l=[];for(const f of e.dataTransfer.files)l.push([f.name,await f.text()]);loadTexts(l)};
+{const f=store.get().files;if(f&&f.length)loadTexts(f,false)}
+window.SEODESK={loadTexts,show,S,renderDrops,renderExplain};
+</script></body></html>
