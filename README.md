@@ -88,6 +88,10 @@ fonts/                   Inter and JetBrains Mono (SIL Open Font License 1.1, se
 | ![Drops tab](images/02-drops-folders.png) | ![Explain tab](images/04-explain.png) |
 | ![Titles tab](images/05-titles.png) | ![Settings tab](images/06-settings.png) |
 
+## Who made this
+
+Built by [Umer Daraz Khan](https://umerdarazkha-debug.github.io/), an SEO and AI search consultant. If you'd like me to check how ChatGPT, Gemini, Perplexity and Google AI Overviews describe your business, see the [AI Search Visibility Audit](https://umerdarazkha-debug.github.io/#audit).
+
 ## License
 
 MIT for the code. Fonts are under the SIL Open Font License 1.1.
